@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Calorie Intake App</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="app-shell">
+
+  <!-- ===================== TOP BAR ===================== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">🥗</span>
+      <span class="brand-name">Calorie Intake App</span>
+    </div>
+    <div class="topbar-actions">
+      <nav class="quick-nav">
+        <button data-scroll-to="historySection">History</button>
+        <button data-scroll-to="weeklySection">Weekly Stats</button>
+        <button data-scroll-to="settingsSection">Settings</button>
+      </nav>
+      <button id="themeToggleBtn" class="theme-toggle">🌙 Dark</button>
+    </div>
+  </header>
+
+  <!-- ===================== DATE BAR ===================== -->
+  <section class="date-bar">
+    <button id="prevDateBtn" class="date-nav-btn" aria-label="Previous day">‹</button>
+    <div class="date-display-wrap">
+      <p id="greeting" class="greeting">Good morning 👋</p>
+      <h1 id="currentDateDisplay" class="current-date">20/08/2026</h1>
+    </div>
+    <button id="nextDateBtn" class="date-nav-btn" aria-label="Next day">›</button>
+    <div class="date-picker-wrap">
+      <input type="date" id="dateInput" class="date-input" />
+      <button id="todayBtn" class="today-btn">Today</button>
+    </div>
+  </section>
+
+  <!-- ===================== DASHBOARD ===================== -->
+  <section id="dashboardSection" class="dashboard">
+    <div class="ring-card">
+      <svg viewBox="0 0 120 120" class="ring-svg">
+        <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+        <circle id="caloriesRingProgress" class="ring-progress ring-progress--cal" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="ring-center">
+        <span id="caloriesRingValue" class="ring-value">0</span>
+        <span id="caloriesRingGoal" class="ring-goal">/ 2200 kcal</span>
+      </div>
+      <p class="ring-caption">Calories</p>
+      <p id="caloriesRemaining" class="ring-remaining">2200 kcal remaining</p>
+    </div>
+
+    <div class="ring-card">
+      <svg viewBox="0 0 120 120" class="ring-svg">
+        <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+        <circle id="proteinRingProgress" class="ring-progress ring-progress--protein" cx="60" cy="60" r="52"></circle>
+      </svg>
+      <div class="ring-center">
+        <span id="proteinRingValue" class="ring-value">0</span>
+        <span id="proteinRingGoal" class="ring-goal">/ 120g</span>
+      </div>
+      <p class="ring-caption">Protein</p>
+      <p id="proteinRemaining" class="ring-remaining">120g remaining</p>
+    </div>
+
+    <div class="streak-card">
+      <p class="streak-flame">🔥</p>
+      <p class="streak-current"><span id="streakCurrent">0</span> Day Streak</p>
+      <p class="streak-best">Best: <span id="streakBest">0</span> days</p>
+      <ul id="todaysMealsList" class="todays-meals"></ul>
+    </div>
+  </section>
+
+  <!-- ===================== MEAL TABS ===================== -->
+  <section class="meal-tabs-section">
+    <nav id="mealTabsNav" class="meal-tabs-nav"></nav>
+
+    <div id="mealPanel" class="meal-panel tab-enter">
+      <div class="meal-panel-header">
+        <h2 id="mealPanelTitle">Breakfast</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table class="food-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="num">Quantity</th>
+              <th class="num">Calories</th>
+              <th class="num">Protein</th>
+              <th class="action">Action</th>
+            </tr>
+          </thead>
+          <tbody id="mealTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Add item row -->
+      <div class="add-item-row">
+        <div class="food-search-wrap">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="foodSearchInput" placeholder="Search food..." autocomplete="off" />
+          <div id="foodDropdown" class="food-dropdown"></div>
+        </div>
+        <div class="qty-wrap">
+          <input type="number" id="qtyInput" value="1" min="0" step="0.5" />
+          <span id="qtyUnitLabel" class="qty-unit"></span>
+        </div>
+        <button id="addItemBtn" class="add-item-btn" disabled>+ Add Item</button>
+      </div>
+
+      <button id="openCustomFoodBtn" class="custom-food-link">+ Add Custom Food</button>
+
+      <div class="meal-totals">
+        <span>Meal Calories: <strong id="mealCalTotal">0 kcal</strong></span>
+        <span>Meal Protein: <strong id="mealProteinTotal">0g</strong></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DAILY SUMMARY ===================== -->
+  <section class="summary-section">
+    <h2 class="section-title">Daily Summary</h2>
+    <div class="summary-grid">
+      <div class="summary-tile">
+        <span class="summary-label">Total Calories</span>
+        <span id="summaryCalories" class="summary-value">0 / 2200 kcal</span>
+      </div>
+      <div class="summary-tile">
+        <span class="summary-label">Total Protein</span>
+        <span id="summaryProtein" class="summary-value">0 / 120g</span>
+      </div>
+      <div class="summary-tile">
+        <span class="summary-label">Calories Remaining</span>
+        <span id="summaryCalRemaining" class="summary-value">2200 kcal</span>
+      </div>
+      <div class="summary-tile">
+        <span class="summary-label">Protein Remaining</span>
+        <span id="summaryProteinRemaining" class="summary-value">120g</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== HISTORY ===================== -->
+  <section id="historySection" class="history-section">
+    <h2 class="section-title">History</h2>
+    <p class="section-subtitle">Tap a date to load that day's meals.</p>
+    <div class="table-wrap">
+      <table class="history-table">
+        <thead>
+          <tr><th>Date</th><th class="num">Calories</th><th class="num">Protein</th></tr>
+        </thead>
+        <tbody id="historyTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ===================== WEEKLY STATS ===================== -->
+  <section id="weeklySection" class="weekly-section">
+    <h2 class="section-title">Weekly Statistics</h2>
+    <div id="weeklyChart" class="weekly-chart"></div>
+    <div class="weekly-stats-grid">
+      <div class="stat-tile"><span class="stat-label">Avg Calories / Day</span><span id="weeklyAvgCal" class="stat-value">0 kcal</span></div>
+      <div class="stat-tile"><span class="stat-label">Avg Protein / Day</span><span id="weeklyAvgProtein" class="stat-value">0g</span></div>
+      <div class="stat-tile"><span class="stat-label">Highest Calorie Day</span><span id="weeklyMaxCal" class="stat-value">0 kcal</span></div>
+      <div class="stat-tile"><span class="stat-label">Highest Protein Day</span><span id="weeklyMaxProtein" class="stat-value">0g</span></div>
+    </div>
+  </section>
+
+  <!-- ===================== SETTINGS / GOALS ===================== -->
+  <section id="settingsSection" class="settings-section">
+    <h2 class="section-title">Settings</h2>
+    <div class="goals-grid">
+      <label class="goal-field">
+        <span>Daily Calorie Goal (kcal)</span>
+        <input type="number" id="goalCaloriesInput" min="0" step="10" />
+      </label>
+      <label class="goal-field">
+        <span>Daily Protein Goal (g)</span>
+        <input type="number" id="goalProteinInput" min="0" step="1" />
+      </label>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <p>Calorie Intake App — your data stays on this device (LocalStorage).</p>
+  </footer>
+
+</div>
+
+<!-- ===================== CUSTOM FOOD MODAL ===================== -->
+<div id="customFoodModal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Add Custom Food</h3>
+      <button id="closeCustomFoodBtn" class="modal-close" aria-label="Close">✕</button>
+    </div>
+    <form id="customFoodForm">
+      <label>
+        <span>Food Name</span>
+        <input type="text" id="customFoodName" required placeholder="e.g. Homemade Sandwich" />
+      </label>
+      <label>
+        <span>Calories per unit</span>
+        <input type="number" id="customFoodCalories" required min="0" step="1" placeholder="350" />
+      </label>
+      <label>
+        <span>Protein per unit (g)</span>
+        <input type="number" id="customFoodProtein" required min="0" step="0.1" placeholder="15" />
+      </label>
+      <button type="submit" class="save-food-btn">Save Food</button>
+    </form>
+  </div>
+</div>
+
+<div id="fatalErrorBanner" style="display:none;position:fixed;top:0;left:0;right:0;background:#E2574C;color:#fff;padding:14px 18px;font-family:sans-serif;font-size:13px;z-index:9999;"></div>
+<script>
+  // Visible fallback: if foodData.js or script.js fail to load or throw,
+  // show the reason on-screen instead of failing silently with dead buttons.
+  window.addEventListener("error", function (e) {
+    var banner = document.getElementById("fatalErrorBanner");
+    if (!banner) return;
+    banner.style.display = "block";
+    banner.textContent = "App failed to start: " + (e.message || "unknown error") +
+      (e.filename ? " (in " + e.filename.split("/").pop() + " line " + e.lineno + ")" : "");
+  });
+</script>
+<script src="foodData.js" defer></script>
+<script src="script.js" defer></script>
+</body>
+</html>
